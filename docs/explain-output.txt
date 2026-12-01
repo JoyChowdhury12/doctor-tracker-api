@@ -1,0 +1,6 @@
+patients default page          admittedAt_-1__id_-1 | returned 10, keysExamined 10, docsExamined 10
+patients search "rah"          searchTokens_1 | returned 10, keysExamined 102, docsExamined 83
+patients condition+date        condition_1_admittedAt_-1__id_-1 | returned 10, keysExamined 10, docsExamined 10
+patients by doctor             doctor_1_admittedAt_-1__id_-1 | returned 10, keysExamined 10, docsExamined 10
+doctors by specialization      specialization_1_createdAt_-1__id_-1 | returned 4, keysExamined 4, docsExamined 4
+doctors search "square card"   searchTokens_1 | returned 1, keysExamined 5, docsExamined 4
