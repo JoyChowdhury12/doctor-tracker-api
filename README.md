@@ -5,7 +5,7 @@ REST API for **Doctor Tracker**, an admin portal for managing doctors and their 
 | | |
 |---|---|
 | **Live API** | https://doctor-tracker-api-01su.onrender.com (health check: [`/api/health`](https://doctor-tracker-api-01su.onrender.com/api/health)) |
-| **Live app** | https://doctor-tracker-web-sable.vercel.app |
+| **Live app** | https://doctortrackerweb.vercel.app |
 | **Frontend repo** | https://github.com/JoyChowdhury12/doctor-tracker-web |
 | **Demo login** | `admin@doctortracker.com` / `Admin@12345` |
 
