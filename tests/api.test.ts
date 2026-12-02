@@ -62,6 +62,13 @@ describe('auth', () => {
     expect(res.headers['set-cookie']?.[0]).toMatch(/dt_token=.*HttpOnly/i);
     const me = await agent.get('/api/auth/me');
     expect(me.body.data.user.email).toBe('admin@test.com');
+    expect(res.headers['set-cookie']?.[0]).toMatch(/Max-Age=/i);
+  });
+
+  it('uses a session cookie when "remember me" is off', async () => {
+    const res = await request(app).post('/api/auth/login').send({ email: 'admin@test.com', password: 'Password123', remember: false });
+    expect(res.status).toBe(200);
+    expect(res.headers['set-cookie']?.[0]).not.toMatch(/Max-Age=|Expires=/i);
   });
 });
 

@@ -11,6 +11,8 @@ const router = Router();
 const loginSchema = z.object({
   email: z.email('Enter a valid email').trim().toLowerCase(),
   password: z.string().min(1, 'Password is required').max(128),
+  // false → session cookie that ends when the browser closes
+  remember: z.boolean().optional().default(true),
 });
 
 // Brute-force protection: 10 attempts per 15 minutes per IP
@@ -30,7 +32,7 @@ const loginLimiter = rateLimit({
 const publicUser = (u: UserDoc) => ({ id: u.id, name: u.name, email: u.email, role: u.role });
 
 router.post('/login', loginLimiter, validate({ body: loginSchema }), async (req, res) => {
-  const { email, password } = req.valid.body as z.infer<typeof loginSchema>;
+  const { email, password, remember } = req.valid.body as z.infer<typeof loginSchema>;
 
   const user = (await User.findOne({ email }).select('+password')) as UserDoc | null;
   // Same message for unknown email and wrong password → no user enumeration
@@ -42,7 +44,7 @@ router.post('/login', loginLimiter, validate({ body: loginSchema }), async (req,
   await user.save();
 
   const token = signToken({ sub: user.id, email: user.email, name: user.name, role: user.role });
-  res.cookie(AUTH_COOKIE, token, cookieOptions);
+  res.cookie(AUTH_COOKIE, token, remember ? cookieOptions : { ...cookieOptions, maxAge: undefined });
   // Token is also returned for non-browser API clients (Postman etc.)
   res.json({ success: true, data: { user: publicUser(user), token } });
 });
